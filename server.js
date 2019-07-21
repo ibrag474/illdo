@@ -17,7 +17,7 @@ app.use(bp.json())
 app.use(bp.urlencoded({extended: false}))
 
 //decode jwt
-/*app.use((req, res, next) => {
+app.use((req, res, next) => {
     const token = req.get('token')
     if (token != null) {
         jwt.decodeToken(token, (err, decoded) => {
@@ -31,7 +31,7 @@ app.use(bp.urlencoded({extended: false}))
             }
         })
     } else next()
-})*/
+})
 
 app.use('/auth', authRouter)
 app.use('/doers', doersRouter)
