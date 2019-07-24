@@ -2,29 +2,33 @@ const mongoose = require('mongoose')
 const Schema = mongoose.Schema
 const uniqueValidator = require('mongoose-unique-validator')
 
-const DoersListingSchema = new Schema({
+const DoerListingSchema = new Schema({
     userid: {type: String, unique: true, required: [true, "can't be blank"], index: true},
     reviews: [{
-        authorid: {type: String, required: [true, "can't be blank"]},
-        rate: {type: Number, required: [true, "can't be blank"]},
+        authorid: {type: String, unique: true, required: [true, "can't be blank"], index: true},
+        rate: {type: Number, min: 1, max: 5, required: [true, "can't be blank"]},
         comment: {type: String, maxlength: 500},
-        upvotes: [{authorid: String, index: true}],
-        downvotes: [{authorid: String, index: true}],
-        date: {type: Date, default: Date.now},
-        index: true
+        upvotes: [{authorid: {type: String, unique: true, required: [true, "can't be blank"]}}],
+        downvotes: [{authorid: {type: String, unique: true, required: [true, "can't be blank"]}}],
+        date: {type: Date, default: Date.now}
     }],
     outline: {type: String, minlength: 30, maxlength: 120},
+    location: {
+        type: {type: String},
+        coordinates: [Number] 
+    },
     tags: {type: [String], index: true} // will need to use $addToSet when adding tags to prevent dublicates
 }, {timestamps: true})
 
-DoersListingSchema.plugin(uniqueValidator, {message: 'doer with this id is already registered.'})
+DoerListingSchema.plugin(uniqueValidator, {message: 'doer with this id is already registered.'})
+DoerListingSchema.index({location: "2dsphere"})
 
-const DoersProfileSchema = new Schema({
+const DoerProfileSchema = new Schema({
     userid: {type: String, unique: true, required: [true, "can't be blank"], index: true},
     jobs: [{
-        clientid: {type: String, required: [true, "can't be blank"]},
+        clientid: {type: String, unique: true, required: [true, "can't be blank"]},
         clientReview: {type: String, minlength: 50, maxlength: 500},
-        doerCoomment: {type: String, minlength: 30, maxlength: 500},
+        doerComment: {type: String, minlength: 30, maxlength: 500},
         desciption: {type: String, minlength: 30, maxlength: 2000},
         started: Date,
         finished: Date
@@ -37,3 +41,10 @@ const DoersProfileSchema = new Schema({
     desciption: {type: String, minlength: 50, maxlength: 2000}
     //experience details
 })
+
+DoerProfileSchema.plugin(uniqueValidator, {message: 'your doer profile is already registed'})
+
+module.exports = {
+    DoerListing: mongoose.model('DoerListing', DoerListingSchema),
+    DoerProfile: mongoose.model('DoerProfile', DoerProfileSchema)
+}

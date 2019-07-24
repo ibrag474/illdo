@@ -1,7 +1,21 @@
-const Model = require('../models/authModel')
+const Model = require('../models/doersModel')
 
 exports.search = (req, res) => {
-    res.json({
-        "tags": req.body.tags
+    const json = req.body
+    Model.DoerListing.find({
+        tags: {$in: json.tags}, 
+        location: {
+            $near: {
+                $geometry: {
+                    type:"Point", 
+                    coordinates:[25, 54],
+                    $maxDistance: json.maxDistance
+                }
+            }
+        }
+    }, (err, foundData) => {
+        if (!err) {
+            res.json(foundData)
+        } else console.log(err)
     })
 }
