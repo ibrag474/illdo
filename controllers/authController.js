@@ -1,11 +1,11 @@
 const Model = require('../models/authModel')
-const bcrypt = require('bcrypt')
+const pswdHash = require('../utils/hashPswd')
 const jwt = require('../utils/jwt/jwt')
 
 exports.login = (req, res) => {
     const json = req.body
     Model.findOne({"email": json.email}, (err, foundData) => {
-        bcrypt.compare(json.password, foundData.password, function(err, found) {
+        pswdHash.compare(json.password, foundData.password, function(err, found) {
             if (found) {
                 jwt.signToken({'id':foundData._id, 'email':foundData.email, 'name':foundData.name, 'surname':foundData.surname}, null, (err, token) => {
                     if (!err) {
@@ -30,7 +30,7 @@ exports.login = (req, res) => {
 
 exports.register = (req, res) => {
     const json = req.body
-    bcrypt.hash(json.password, 10, (err, hash) => {
+    pswdHash.hash(json.password, (err, hash) => {
         if (hash != null) {
             const newUser = new Model({
                 email : json.email, name : json.name, surname : json.surname, password : hash
