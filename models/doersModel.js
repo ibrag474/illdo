@@ -28,7 +28,7 @@ const DoerProfileSchema = new Schema({
     jobs: [{
         clientid: {type: String, unique: true, required: [true, "can't be blank"]},
         clientReview: {type: String, minlength: 50, maxlength: 500},
-        doerComment: {type: String, minlength: 30, maxlength: 500},
+        doerComments: {type: [String], minlength: 30, maxlength: 500},
         desciption: {type: String, minlength: 30, maxlength: 2000},
         started: Date,
         finished: Date
