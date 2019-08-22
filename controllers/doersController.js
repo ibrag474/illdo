@@ -3,7 +3,7 @@ const Model = require('../models/doersModel')
 exports.search = (req, res) => {
     const json = req.body
     Model.DoerListing.find({
-        tags: {$in: json.tags}, 
+        tags: {$in: json.tags},
         location: {
             $near: {
                 $geometry: {

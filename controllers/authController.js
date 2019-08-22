@@ -5,8 +5,7 @@ const jwt = require('../utils/jwt/jwt')
 
 exports.login = (req, res) => {
     const json = req.body
-    A
-uthModel.findOne({ "email": json.email }, (err, foundData) => {
+    AuthModel.findOne({ "email": json.email }, (err, foundData) => {
         pswdHash.compare(json.password, foundData.password, function (err, found) {
             if (found) {
                 jwt.signToken({ 'id': foundData._id, 'email': foundData.email, 'name': foundData.name, 'surname': foundData.surname }, null, (err, token) => {
