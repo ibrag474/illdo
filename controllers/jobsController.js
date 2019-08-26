@@ -1,17 +1,16 @@
 const Model = require('../models/jobsModel')
 
 exports.search = (req, res) => {
-    const query = {
-        tags: req.query.tags,
-        country: req.query.country,
-        city: req.query.city,
+    let optFilters = {}
+    if (req.query.tags != null) {
+        let location = new Object()
+        if (req.query.country) location.country = req.query.country
+        if (req.query.city) location.city = req.query.city
+        if (location.size != null) optFilters.location = location
     }
     Model.find({
-        "tags": {$in: query.tags},
-        location: {
-            "country": query.country,
-            "city": query.city
-        }
+        "tags": {$in: req.query.tags},
+        ...optFilters
     }, (err, foundData) => {
         if (!err) {
             res.json(foundData)
