@@ -6,7 +6,7 @@ const JobSchema = new Schema({
     title: {type: String, maxlength: 80, required: [true, "can't be blank"]},
     description: {type: String, maxlength: 1000, required: [true, "can't be blank"]},
     wage: {
-        amount: {type: Number, required: [true, "can't be blank"]},
+        amountInCents: {type: Number, required: [true, "can't be blank"]},
         currency: {type: String}
     },
     location: {

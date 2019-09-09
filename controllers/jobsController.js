@@ -13,7 +13,7 @@ exports.search = (req, res) => {
         ...optFilters
     }, (err, foundData) => {
         if (!err) {
-            res.json(foundData)
+            res.json({jobs: foundData})
         } else console.log(err)
     })
 }
