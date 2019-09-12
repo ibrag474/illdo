@@ -34,14 +34,14 @@ exports.register = (req, res) => {
     pswdHash.hash(json.password, (err, hash) => {
         if (hash != null) {
             const authData = new AuthModel({
-                email: json.email, name: json.name, surname: json.surname, password: hash
+                email: json.email, password: hash
             })
             authData.save((err) => {
                 if (!err) {
                     const userData = new UserModel({
                         userid: authData.id,
-                        rating: [],
-                        alljobs: []
+                        name: json.name,
+                        surname: json.surname
                     })
                     userData.save((err) => {
                         if(!err) {

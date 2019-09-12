@@ -3,9 +3,9 @@ const authModel = require('../models/authModel')
 const pswdHash = require('../utils/hashPswd')
 
 exports.getUserById = (req, res) => {
-    authModel.findOne({
-        _id: req.query.id
-    }, 'email name surname', (err, foundData) => {
+    userModel.findOne({userid: req.query.id})
+    .populate('userid', 'email')
+    .exec((err, foundData) => {
         if (!err) {
             res.json(foundData)
         } else console.log(err)
