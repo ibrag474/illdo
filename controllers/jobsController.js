@@ -11,8 +11,11 @@ exports.search = (req, res) => {
     Model.find({
         "tags": {$in: req.query.tags},
         ...optFilters
-    }, (err, foundData) => {
+    }, "-tags", (err, foundData) => {
         if (!err) {
+            for (var i in foundData) {
+                foundData[i].description = foundData[i].description.substring(0, 80) 
+            }
             res.json({jobs: foundData})
         } else console.log(err)
     })
