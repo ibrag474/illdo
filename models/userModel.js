@@ -6,14 +6,12 @@ const UserSchema = new Schema({
     userid: {type: Schema.Types.ObjectId, ref: "Auth", index: true},
     name: {type: String, required: [true, "can't be blank"], match: [/^[a-zA-Z]+$/, 'is invalid']},
     surname: {type: String, required: [true, "can't be blank"], match: [/^[a-zA-Z]+$/, 'is invalid']},
-    /*rating: [{
-        authorid: {type: String, unique: true, required: [true, "can't be blank"], index: true},
-        rate: {type: Number, min: 1, max: 5, required: [true, "can't be blank"]},
-        upvotes: [{authorid: {type: String, unique: true, required: [true, "can't be blank"]}}],
-        downvotes: [{authorid: {type: String, unique: true, required: [true, "can't be blank"]}}],
-        date: {type: Date, default: Date.now}
-    }], create separate model and link to it*/
-    // createdJobs: [{}] link to jobsModel
+    contacts: {
+        email: {type: String, required: [true, "can't be blank"]},
+        web: [{link: {type: String, maxlength: 500}}],
+        phone: {type: String, maxlength: 20, match: [/^[\d ()+]+$/, 'invalid input']}
+    },
+    reviews: {type: String, default: "No one has reviewed this user yet..."}
 }, {timestamps: true})
 
 UserSchema.plugin(uniqueValidator, {message: 'your doer profile is already registed'})

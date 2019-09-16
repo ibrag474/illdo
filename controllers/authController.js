@@ -41,7 +41,10 @@ exports.register = (req, res) => {
                     const userData = new UserModel({
                         userid: authData.id,
                         name: json.name,
-                        surname: json.surname
+                        surname: json.surname,
+                        contacts: {
+                            email: json.email,
+                        }
                     })
                     userData.save((err) => {
                         if(!err) {

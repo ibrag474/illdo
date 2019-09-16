@@ -8,7 +8,9 @@ exports.getUserById = (req, res) => {
     .exec((err, foundData) => {
         if (!err) {
             res.json(foundData)
-        } else console.log(err)
+        } else {
+            console.log(err)
+        }
     })
 }
 

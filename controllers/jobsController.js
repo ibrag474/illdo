@@ -20,3 +20,15 @@ exports.search = (req, res) => {
         } else console.log(err)
     })
 }
+
+exports.jobDetails = (req, res) => {
+    Model.findOne({_id: req.query.id})
+    .populate('submitter', '-userid')
+    .exec((err, found) => {
+        if (!err) {
+            res.json(found)
+        } else {
+            res.status(404).json({error: err})
+        }
+    })
+}

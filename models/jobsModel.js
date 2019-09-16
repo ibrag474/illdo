@@ -3,6 +3,7 @@ const Schema = mongoose.Schema
 const uniqueValidator = require('mongoose-unique-validator')
 
 const JobSchema = new Schema({
+    submitter: {type: Schema.Types.ObjectId, ref: "User"},
     title: {type: String, maxlength: 80, required: [true, "can't be blank"]},
     description: {type: String, maxlength: 1000, required: [true, "can't be blank"]},
     wage: {
