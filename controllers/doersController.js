@@ -2,7 +2,8 @@ const doersModel = require('../models/doersModel')
 
 exports.search = (req, res) => {
     const json = req.body
-    doersModel.find({
+    doersModel.doerListing
+    .find({
         tags: {$in: json.tags},
         location: {
             $near: {
@@ -13,7 +14,9 @@ exports.search = (req, res) => {
                 }
             }
         }
-    }, (err, foundData) => {
+    })
+    .populate('reviews')
+    .exec((err, foundData) => {
         if (!err) {
             res.json(foundData)
         } else console.log(err)
