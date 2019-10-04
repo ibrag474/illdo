@@ -14,7 +14,7 @@ exports.search = (req, res) => {
                 }
             }
         }
-    }, "location contact tags outline reviews")
+    }, '-contact -description -jobs -_id')
     .populate('reviews')
     .exec((err, foundData) => {
         if (!err) {
