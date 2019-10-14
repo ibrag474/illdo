@@ -1,8 +1,6 @@
 const express = require('express')
 const bp = require('body-parser')
-const mongoose = require('mongoose')
 const jwt = require('./utils/jwt/jwt')
-const dbUrl = 'mongodb://127.0.0.1:27017/illdoDb'
 const port = 8080
 const app = express()
 
@@ -10,10 +8,6 @@ const authRouter = require('./routes/auth')
 const doersRouter = require('./routes/doers')
 const userRouter = require('./routes/user')
 const jobsRouter = require('./routes/jobs')
-
-mongoose.connect(dbUrl, {useNewUrlParser : true}, (err) => {
-   console.log('mongoDb connected. Error: ', err) 
-})
 
 app.use(bp.json())
 app.use(bp.urlencoded({extended: false}))
