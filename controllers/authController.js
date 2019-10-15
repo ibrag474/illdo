@@ -5,7 +5,8 @@ const jwt = require('../utils/jwt/jwt')
 
 exports.login = (req, res) => {
     const json = req.body
-    AuthModel.findOne({ "email": json.email }, (err, foundData) => {
+    AuthModel.login()
+    /*AuthModel.findOne({ "email": json.email }, (err, foundData) => {
         pswdHash.compare(json.password, foundData.password, function (err, found) {
             if (found) {
                 jwt.signToken({ 'id': foundData._id, 'email': foundData.email, 'name': foundData.name, 'surname': foundData.surname }, null, (err, token) => {
@@ -26,14 +27,15 @@ exports.login = (req, res) => {
                 })
             }
         })
-    })
+    })*/
 }
 
 exports.register = (req, res) => {
     const json = req.body
     pswdHash.hash(json.password, (err, hash) => {
         if (hash != null) {
-            const authData = new AuthModel({
+            AuthModel.register(json.email, hash)
+            /*const authData = new AuthModel({
                 email: json.email, password: hash
             })
             authData.save((err) => {
@@ -66,7 +68,7 @@ exports.register = (req, res) => {
                         } 
                     })
                 }
-            })
+            })*/
         } else {
             res.json({
                 "error": {

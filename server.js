@@ -3,6 +3,7 @@ const bp = require('body-parser')
 const jwt = require('./utils/jwt/jwt')
 const port = 8080
 const app = express()
+const {db} = require('./utils/db/db')
 
 const authRouter = require('./routes/auth')
 const doersRouter = require('./routes/doers')
@@ -11,6 +12,8 @@ const jobsRouter = require('./routes/jobs')
 
 app.use(bp.json())
 app.use(bp.urlencoded({extended: false}))
+
+db.connect()
 
 //decode jwt
 app.use((req, res, next) => {
