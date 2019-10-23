@@ -1,40 +1,48 @@
 const AuthModel = require('../models/authModel')
 const UserModel = require('../models/userModel')
-const pswdHash = require('../utils/hashPswd')
-const jwt = require('../utils/jwt/jwt')
+const pswdHash = require('../utils/hashPswd') // perkelti i model pilnai
 
 exports.login = (req, res) => {
     const json = req.body
-    AuthModel.login()
-    /*AuthModel.findOne({ "email": json.email }, (err, foundData) => {
-        pswdHash.compare(json.password, foundData.password, function (err, found) {
-            if (found) {
-                jwt.signToken({ 'id': foundData._id, 'email': foundData.email, 'name': foundData.name, 'surname': foundData.surname }, null, (err, token) => {
-                    if (!err) {
-                        res.json({
-                            'success': {
-                                'message': 'Logged in successfully.',
-                                'token': token
-                            }
-                        })
-                    }
-                })
-            } else {
-                res.json({
-                    "error": {
-                        "message": "Incorrect password. Try again."
-                    }
-                })
-            }
-        })
-    })*/
+    AuthModel.login(json.email, json.password, (err, token) => {
+        if (!err) {
+            res.json({
+                'success': {
+                    'message': 'Logged in successfully.',
+                    'token': token
+                }
+            })
+        } else {
+            res.json({
+                "error": {
+                    "message": err
+                }
+            })
+        }
+    })
 }
 
 exports.register = (req, res) => {
     const json = req.body
     pswdHash.hash(json.password, (err, hash) => {
         if (hash != null) {
-            AuthModel.register(json.email, hash)
+            json.pswdHash = hash
+            AuthModel.register(json, (err, status) => {
+                if (status) {
+                    res.json({
+                        "success" : {
+                            "message": "Registered successfully."
+                        }
+                    })
+                } else {
+                    res.status(500).json({
+                        "error": {
+                            "message": "Failed to register new user.",
+                            "exception": err
+                        }
+                    })
+                }
+            })
             /*const authData = new AuthModel({
                 email: json.email, password: hash
             })
