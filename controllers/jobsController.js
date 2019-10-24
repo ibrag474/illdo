@@ -1,7 +1,16 @@
-const Model = require('../models/jobsModel')
+const model = require('../models/jobsModel')
 
 exports.search = (req, res) => {
-    let optFilters = {}
+    if (req.query.tags != null) {
+        let location = new Object()
+        if (req.query.country) location.country = req.query.country
+        if (req.query.city) location.city = req.query.city
+        if (location.size != null) optFilters.location = location
+        model.search(req.query.tags, location, (err, jobs) => {
+
+        })
+    }
+    /*let optFilters = {}
     if (req.query.tags != null) {
         let location = new Object()
         if (req.query.country) location.country = req.query.country
@@ -18,11 +27,11 @@ exports.search = (req, res) => {
             }
             res.json({jobs: foundData})
         } else console.log(err)
-    })
+    })*/
 }
 
 exports.jobDetails = (req, res) => {
-    Model.findOne({_id: req.query.id})
+    /*Model.findOne({_id: req.query.id})
     .populate('submitter', '-userid')
     .exec((err, found) => {
         if (!err) {
@@ -30,5 +39,5 @@ exports.jobDetails = (req, res) => {
         } else {
             res.status(404).json({error: err})
         }
-    })
+    })*/
 }

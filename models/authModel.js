@@ -16,7 +16,6 @@ exports.login = (email, pswd, callback) => {
     db.query('SELECT password FROM auth FULL OUTER JOIN users ON auth.userid = users.userid WHERE auth.userid = (SELECT userid FROM users WHERE email = $1)',
     [email], (err, res) => {
         if (!err) {
-            console.log(res.rows[0])
             pswdHash.compare(pswd, res.rows[0].password, (err, found) => {
               if (found) {
                 jwt.signToken({ 'id': res.rows[0]._id, 'email': res.rows[0].email, 'name': res.rows[0].name, 'surname': res.rows[0].surname }, null, (err, token) => {
@@ -55,12 +54,17 @@ function createAccount(json, callback) {
     (err, res) => {
       if (!err) {
         const userid = res.rows[0].userid
-        db.query('INSERT INTO auth (userid, password) VALUES($1, $2)', [userid, json.pswdHash], (err, res) => {
-          if (err) {
-            db.query('DELETE FROM users WHERE userid = $1', [userid], (err, res) =>{})
-            callback(err, false)
-          } else {
-            callback(null, true)
+        pswdHash.hash(json.password, (err, hash) => {
+          if (hash != null) {
+            json.pswdHash = hash
+            db.query('INSERT INTO auth (userid, password) VALUES($1, $2)', [userid, json.pswdHash], (err, res) => {
+              if (err) {
+                db.query('DELETE FROM users WHERE userid = $1', [userid], (err, res) =>{})
+                callback(err, false)
+              } else {
+                callback(null, true)
+              }
+            })
           }
         })
       }
