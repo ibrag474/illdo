@@ -7,7 +7,11 @@ exports.search = (req, res) => {
         if (req.query.city) location.city = req.query.city
         if (location.size != null) optFilters.location = location
         model.search(req.query.tags, location, (err, jobs) => {
-
+            if (!err) {
+                res.json({jobs: jobs})
+            } else {
+                console.log(err)
+            }
         })
     }
     /*let optFilters = {}
