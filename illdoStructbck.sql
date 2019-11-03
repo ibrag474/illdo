@@ -26,8 +26,7 @@ SET default_with_oids = false;
 
 CREATE TABLE public.auth (
     userid integer NOT NULL,
-    password character varying(64),
-    salt character varying(32)
+    password character varying(64)
 );
 
 
@@ -81,6 +80,7 @@ ALTER TABLE public.job_tags OWNER TO ibragim;
 --
 
 CREATE TABLE public.jobs (
+    jobid integer NOT NULL,
     submitter integer NOT NULL,
     title character varying(80) NOT NULL,
     description character varying(1000) NOT NULL,
@@ -92,6 +92,28 @@ CREATE TABLE public.jobs (
 
 
 ALTER TABLE public.jobs OWNER TO ibragim;
+
+--
+-- Name: jobs_jobid_seq; Type: SEQUENCE; Schema: public; Owner: ibragim
+--
+
+CREATE SEQUENCE public.jobs_jobid_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE public.jobs_jobid_seq OWNER TO ibragim;
+
+--
+-- Name: jobs_jobid_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: ibragim
+--
+
+ALTER SEQUENCE public.jobs_jobid_seq OWNED BY public.jobs.jobid;
+
 
 --
 -- Name: review_tags; Type: TABLE; Schema: public; Owner: ibragim
@@ -144,6 +166,13 @@ ALTER SEQUENCE public.users_userid_seq OWNED BY public.users.userid;
 
 
 --
+-- Name: jobs jobid; Type: DEFAULT; Schema: public; Owner: ibragim
+--
+
+ALTER TABLE ONLY public.jobs ALTER COLUMN jobid SET DEFAULT nextval('public.jobs_jobid_seq'::regclass);
+
+
+--
 -- Name: users userid; Type: DEFAULT; Schema: public; Owner: ibragim
 --
 
@@ -188,22 +217,6 @@ ALTER TABLE ONLY public.doers
 
 ALTER TABLE ONLY public.doers
     ADD CONSTRAINT doers_pkey PRIMARY KEY (userid);
-
-
---
--- Name: job_tags job_tags_pkey; Type: CONSTRAINT; Schema: public; Owner: ibragim
---
-
-ALTER TABLE ONLY public.job_tags
-    ADD CONSTRAINT job_tags_pkey PRIMARY KEY (jobid);
-
-
---
--- Name: jobs jobs_pkey; Type: CONSTRAINT; Schema: public; Owner: ibragim
---
-
-ALTER TABLE ONLY public.jobs
-    ADD CONSTRAINT jobs_pkey PRIMARY KEY (submitter);
 
 
 --
