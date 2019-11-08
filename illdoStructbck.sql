@@ -196,30 +196,6 @@ ALTER TABLE ONLY public.doer_tags
 
 
 --
--- Name: doers doers_email_key; Type: CONSTRAINT; Schema: public; Owner: ibragim
---
-
-ALTER TABLE ONLY public.doers
-    ADD CONSTRAINT doers_email_key UNIQUE (email);
-
-
---
--- Name: doers doers_phone_key; Type: CONSTRAINT; Schema: public; Owner: ibragim
---
-
-ALTER TABLE ONLY public.doers
-    ADD CONSTRAINT doers_phone_key UNIQUE (phone);
-
-
---
--- Name: doers doers_pkey; Type: CONSTRAINT; Schema: public; Owner: ibragim
---
-
-ALTER TABLE ONLY public.doers
-    ADD CONSTRAINT doers_pkey PRIMARY KEY (userid);
-
-
---
 -- Name: review_tags review_tags_pkey; Type: CONSTRAINT; Schema: public; Owner: ibragim
 --
 
