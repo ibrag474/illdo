@@ -21,6 +21,9 @@ exports.search = (req, res) => {
             res.json(foundData)
         } else console.log(err)
     })*/
+    doersModel.search(json, (err, res) => {
+
+    })
 }
 
 exports.nearby = (req, res) => {

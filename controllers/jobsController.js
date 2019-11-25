@@ -5,8 +5,7 @@ exports.search = (req, res) => {
         let location = new Object()
         if (req.query.country) location.country = req.query.country
         if (req.query.city) location.city = req.query.city
-        if (location.size != null) {
-            optFilters.location = location
+        //if (location.size != null) {
             model.search(req.query.tags, location, (err, jobs) => {
                 if (!err) {
                     res.json({jobs: jobs})
@@ -14,9 +13,9 @@ exports.search = (req, res) => {
                     console.log(err)
                 }
             })
-        } else {
-            res.status(400).json({error: {message: "Location parameters is missing."}})
-        }
+        /*} else {
+            res.status(400).json({error: {message: "Location parameters are missing."}})
+        }*/
     }
 }
 

@@ -13,7 +13,7 @@ exports.search = (tags, location, callback) => {
 }
 
 function searchTags(tags, callback) {
-    let sql ="SELECT DISTINCT jobid FROM job_tags WHERE"
+    let sql ="SELECT jobid FROM job_tags WHERE"
     const tagNumber = tags.length
     tags.forEach((e, index) => {
         tags[index] = "%" + e + "%"
@@ -22,12 +22,14 @@ function searchTags(tags, callback) {
         else if (index <= tagNumber) 
             sql = sql.concat(" OR tag LIKE $" + (index + 1))
     });
+    // sql = sql.concat("GROUP BY jobid ORDER BY count(jobid) DESC")
     let query = {
         text: sql,
         values: tags
     }
     db.query(query, (err, jobIds) => {
         if (!err) {
+            console.log(jobIds.rows)
             const ids = jobIds.rows.map((id) => {
                 return id.jobid
             })
@@ -37,12 +39,17 @@ function searchTags(tags, callback) {
 }
 
 function filterByLocation(ids, location, callback) {
+    const idArray = ids.map((id) => { return id.toString() })
+    idStringArray = idArray.map((id) => { return "'" + id.replace("'", "''") + "'"; }).join();
+    console.log(idStringArray)
     let query = {
-        text: "SELECT * FROM jobs WHERE jobid = ANY ($1) AND city = $2 AND country = $3",
-        values: [ids, location.city, location.country]
+        text: "SELECT * FROM jobs WHERE jobid IN (" + idStringArray + ") AND city = $1 AND country = $2",
+        values: [location.city, location.country]
     }
+    console.log(query.text)
     db.query(query, (err, jobs) => {
         if (!err) {
+            console.log(jobs.rows)
             callback(err, jobs)
         } else callback(err, null)
     })

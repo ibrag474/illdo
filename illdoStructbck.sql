@@ -2,8 +2,8 @@
 -- PostgreSQL database dump
 --
 
--- Dumped from database version 11.5 (Ubuntu 11.5-3.pgdg18.04+1)
--- Dumped by pg_dump version 11.5 (Ubuntu 11.5-3.pgdg18.04+1)
+-- Dumped from database version 11.6 (Ubuntu 11.6-1.pgdg18.04+1)
+-- Dumped by pg_dump version 11.6 (Ubuntu 11.6-1.pgdg18.04+1)
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -185,14 +185,6 @@ ALTER TABLE ONLY public.users ALTER COLUMN userid SET DEFAULT nextval('public.us
 
 ALTER TABLE ONLY public.auth
     ADD CONSTRAINT auth_pkey PRIMARY KEY (userid);
-
-
---
--- Name: doer_tags doer_tags_pkey; Type: CONSTRAINT; Schema: public; Owner: ibragim
---
-
-ALTER TABLE ONLY public.doer_tags
-    ADD CONSTRAINT doer_tags_pkey PRIMARY KEY (doerid);
 
 
 --
