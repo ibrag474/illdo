@@ -29,7 +29,6 @@ function searchTags(tags, callback) {
     }
     db.query(query, (err, jobIds) => {
         if (!err) {
-            console.log(jobIds.rows)
             const ids = jobIds.rows.map((id) => {
                 return id.jobid
             })
@@ -39,17 +38,15 @@ function searchTags(tags, callback) {
 }
 
 function filterByLocation(ids, location, callback) {
-    const idArray = ids.map((id) => { return id.toString() })
-    idStringArray = idArray.map((id) => { return "'" + id.replace("'", "''") + "'"; }).join();
-    console.log(ids)
     let query = {
         text: "SELECT * FROM jobs JOIN unnest($1::int[]) WITH ORDINALITY t(jobid, ord) USING (jobid) WHERE jobs.jobid = ANY ($1) AND city = $2 AND country = $3 ORDER BY t.ord",
         values: [ids, location.city, location.country]
     }
-    console.log(query.text)
     db.query(query, (err, jobs) => {
         if (!err) {
-            console.log(jobs.rows)
+            jobs.rows.map((job) => {
+                delete job.ord
+            })
             callback(err, jobs)
         } else callback(err, null)
     })
