@@ -22,7 +22,7 @@ function searchTags(tags, callback) {
         else if (index <= tagNumber) 
             sql = sql.concat(" OR tag LIKE $" + (index + 1))
     });
-    // sql = sql.concat("GROUP BY jobid ORDER BY count(jobid) DESC")
+    sql = sql.concat("GROUP BY jobid ORDER BY count(jobid) DESC")
     let query = {
         text: sql,
         values: tags
@@ -41,10 +41,10 @@ function searchTags(tags, callback) {
 function filterByLocation(ids, location, callback) {
     const idArray = ids.map((id) => { return id.toString() })
     idStringArray = idArray.map((id) => { return "'" + id.replace("'", "''") + "'"; }).join();
-    console.log(idStringArray)
+    console.log(ids)
     let query = {
-        text: "SELECT * FROM jobs WHERE jobid IN (" + idStringArray + ") AND city = $1 AND country = $2",
-        values: [location.city, location.country]
+        text: "SELECT * FROM jobs JOIN unnest($1::int[]) WITH ORDINALITY t(jobid, ord) USING (jobid) WHERE jobs.jobid = ANY ($1) AND city = $2 AND country = $3 ORDER BY t.ord",
+        values: [ids, location.city, location.country]
     }
     console.log(query.text)
     db.query(query, (err, jobs) => {
