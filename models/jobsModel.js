@@ -39,7 +39,7 @@ function searchTags(tags, callback) {
 
 function filterByLocation(ids, location, callback) {
     let query = {
-        text: "SELECT * FROM jobs JOIN unnest($1::int[]) WITH ORDINALITY t(jobid, ord) USING (jobid) WHERE jobs.jobid = ANY ($1) AND city = $2 AND country = $3 ORDER BY t.ord",
+        text: "SELECT * FROM jobs JOIN unnest($1::int[]) WITH ORDINALITY t(jobid, ord) USING (jobid) WHERE jobs.jobid = ANY ($1) AND city = $2 OR country = $3 ORDER BY t.ord",
         values: [ids, location.city, location.country]
     }
     db.query(query, (err, jobs) => {

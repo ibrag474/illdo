@@ -1,32 +1,20 @@
-const doersModel = require('../models/doersModel')
+const model = require('../models/doersModel')
 
 exports.search = (req, res) => {
-    const json = req.body
-   /* doersModel.doerListing
-    .find({
-        tags: {$in: json.tags},
-        location: {
-            $near: {
-                $geometry: {
-                    type:"Point", 
-                    coordinates:[25, 54],
-                    $maxDistance: json.maxDistance
+    if (req.query.tags != null) {
+        let location = new Object()
+        if (req.query.country) location.country = req.query.country
+        if (req.query.city) location.city = req.query.city
+        if (Object.keys(location).length > 0) {
+            model.search(req.query.tags, location, (err, doers) => {
+                if (!err) {
+                    res.json({ doers: doers })
+                } else {
+                    console.log(err)
                 }
-            }
+            })
+        } else {
+            res.status(400).json({ error: { message: "Location parameters are missing." } })
         }
-    }, '-contact -description -jobs -_id')
-    .populate('reviews')
-    .exec((err, foundData) => {
-        if (!err) {
-            res.json(foundData)
-        } else console.log(err)
-    })*/
-    doersModel.search(json, (err, res) => {
-
-    })
-}
-
-exports.nearby = (req, res) => {
-    const json = req.body
-    res.json({success: "working"})
+    }
 }
