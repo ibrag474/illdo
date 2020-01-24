@@ -57,7 +57,9 @@ CREATE TABLE public.doers (
     web character varying(100),
     phone character varying(20),
     description character varying(2000),
-    active integer DEFAULT 0 NOT NULL
+    active integer DEFAULT 0 NOT NULL,
+    city character varying(50),
+    country character varying(50) DEFAULT 'Pointlessan'::character varying NOT NULL
 );
 
 
