@@ -1,18 +1,32 @@
 const { db } = require('../utils/db/db')
 
 exports.search = (tags, location, callback) => {
-    searchTags(tags, (err, doerIds) => {
+    searchByTags(tags, (err, doerIds) => {
         if (!err) {
             filterByLocation(doerIds, location, (err, doers) => {
                 if (!err) {
-                    callback(null, doers.rows)
+                    const ids = doers.rows.map((row) => {
+                        return row.userid
+                    })
+                    loadTags(ids, (err, tags) => {
+                        if (!err) {
+                            const doersWtags = doers.rows.map(doer => {
+                                const userTags = tags.filter(tag => tag.doerid == doer.userid)
+                                doer.tags = userTags.map(tag => {
+                                    return tag.tag
+                                })
+                                return doer
+                            })
+                            callback(null, doersWtags)
+                        } else callback(err, null)
+                    })
                 } else callback(err, null)
             })
         } else callback(err, null)
     })
 }
 
-function searchTags(tags, callback) {
+function searchByTags(tags, callback) {
     let sql = "SELECT doerid FROM doer_tags WHERE"
     const tagNumber = tags.length
     tags.forEach((e, index) => {
@@ -38,10 +52,9 @@ function searchTags(tags, callback) {
 }
 
 function filterByLocation(ids, location, callback) {
-    let query = {
-        text: "SELECT doers.userid, doers.outline, doers.city, doers.country, users.name, users.surname, doer_tags.tag FROM doers \
+    const query = {
+        text: "SELECT doers.userid, doers.outline, doers.city, doers.country, users.name, users.surname FROM doers \
          JOIN unnest($1::int[]) WITH ORDINALITY t(userid, ord) USING (userid) JOIN users ON doers.userid = users.userid \
-         JOIN doer_tags ON doers.userid = doer_tags.doerid \
          WHERE doers.userid = ANY ($1) AND (doers.city = $2 OR doers.country = $3) AND doers.active = 1 ORDER BY t.ord",
         values: [ids, location.city, location.country]
     }
@@ -49,9 +62,22 @@ function filterByLocation(ids, location, callback) {
         if (!err) {
             doers.rows.map((doer) => {
                 delete doer.ord
-
             })
             callback(err, doers)
         } else callback(err, null)
+    })
+}
+
+function loadTags(doersIds, callback) {
+    const query = {
+        text: "SELECT doerid, tag FROM doer_tags WHERE doerid = ANY ($1) GROUP BY doerid, tag",
+        values: [doersIds]
+    }
+    db.query(query, (err, res) => {
+        if (!err) {
+            callback(null, res.rows)
+        } else {
+            callback(err, null)
+        }
     })
 }

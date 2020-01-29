@@ -5,5 +5,6 @@ const doersController = require('../controllers/doersController')
 
 //GET
 router.get('/search', doersController.search)
+router.get('details?:id', doersController.details)
 
 module.exports = router

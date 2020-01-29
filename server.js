@@ -48,7 +48,7 @@ app.use('/doers', doersRouter)
 app.use('/user', userRouter)
 app.use('/jobs', jobsRouter)
 
-app.listen(port, /*'127.0.0.1'*/'192.168.1.235', () => {
+app.listen(port, /*'127.0.0.1'*/'192.168.1.17', () => {
     console.log(`Illdo running on port ${port}`)
 })
 
