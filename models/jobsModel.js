@@ -4,7 +4,7 @@ const {db} = require('../utils/db/db')
 
 exports.details = (id, callback) => {
     const query = {
-        text: "SELECT jobs.jobid, jobs.title, jobs.description, jobs.wageincents, jobs.currency, jobs.country, jobs.city, users.name, users.surname FROM jobs \
+        text: "SELECT jobs.jobid, jobs.title, jobs.description, jobs.wageincents, jobs.currency, jobs.country, jobs.city, users.name, users.surname, users.phone, users.email, users.web FROM jobs \
          JOIN users ON jobs.submitter = users.userid \
          WHERE jobs.jobid = $1",
         values: [id]
