@@ -5,6 +5,6 @@ const jobsController = require('../controllers/jobsController')
 
 //GET
 router.get('/search', jobsController.search)
-router.get('/details?:id', jobsController.jobDetails)
+router.get('/details?:id', jobsController.details)
 
 module.exports = router

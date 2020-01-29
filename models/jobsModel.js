@@ -1,5 +1,23 @@
 const {db} = require('../utils/db/db')
 
+// doers details
+
+exports.details = (id, callback) => {
+    const query = {
+        text: "SELECT jobs.jobid, jobs.title, jobs.description, jobs.wageincents, jobs.currency, jobs.country, jobs.city, users.name, users.surname FROM jobs \
+         JOIN users ON jobs.submitter = users.userid \
+         WHERE jobs.jobid = $1",
+        values: [id]
+    }
+    db.query(query, (err, details) => {
+        if (!err) {
+            callback(err, details.rows)
+        } else callback(err, null)
+    })
+}
+
+// doers search
+
 exports.search = (tags, location, callback) => {
     searchTags(tags, (err, jobIds) => {
         if (!err) {
@@ -15,8 +33,8 @@ exports.search = (tags, location, callback) => {
 function searchTags(tags, callback) {
     let sql ="SELECT jobid FROM job_tags WHERE"
     const tagNumber = tags.length
-    tags.forEach((e, index) => {
-        tags[index] = "%" + e + "%"
+    tags.forEach((tag, index) => {
+        tags[index] = "%" + tag + "%"
         if (index == 0)
             sql = sql.concat(" tag LIKE $" + (index + 1))
         else if (index <= tagNumber) 
