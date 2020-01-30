@@ -2,16 +2,15 @@ const userModel = require('../models/userModel')
 const authModel = require('../models/authModel')
 const pswdHash = require('../utils/hashPswd')
 
-exports.getUserById = (req, res) => {
-    userModel.findOne({userid: req.query.id})
-    .populate('userid', 'email')
-    .exec((err, foundData) => {
-        if (!err) {
-            res.json(foundData)
-        } else {
-            console.log(err)
-        }
-    })
+exports.getUser = (req, res) => {
+    const id = req.query.id
+    if (id != 0 && id != null) {
+        userModel.getUserProfile(id , (err, profile) => {
+            if (!err) {
+                res.json({user : profile})
+            } else console.log(err)
+        })
+    } else res.status(400).json({error: {message: "User id is missing."}})
 }
 
 exports.editUserPassword = (req, res) => {

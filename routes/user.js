@@ -4,7 +4,7 @@ const router = express.Router()
 const userController = require('../controllers/userController')
 
 //GET
-router.get('/profile?:id', userController.getUserById)
+router.get('/profile?:id', userController.getUser)
 
 //PUT
 router.put('/profile/pswd', userController.editUserPassword)
