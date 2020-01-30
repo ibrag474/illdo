@@ -21,7 +21,7 @@ app.use((req, res, next) => {
     const path = req.path
     if (token != null) {
         jwt.decodeToken(token, (err, decoded) => {
-            if (err == null) {
+            if (!err) {
                 req.user = decoded
                 next()
             } else {

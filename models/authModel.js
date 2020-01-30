@@ -13,12 +13,12 @@ exports.test = () => {
 }
 
 exports.login = (email, pswd, callback) => {
-    db.query('SELECT password FROM auth FULL OUTER JOIN users ON auth.userid = users.userid WHERE auth.userid = (SELECT userid FROM users WHERE email = $1)',
+    db.query('SELECT auth.userid, auth.password FROM auth FULL OUTER JOIN users ON auth.userid = users.userid WHERE auth.userid = (SELECT userid FROM users WHERE email = $1)',
     [email], (err, res) => {
         if (!err) {
-            pswdHash.compare(pswd, res.rows[0].password, (err, found) => {
-              if (found) {
-                jwt.signToken({ 'id': res.rows[0]._id, 'email': res.rows[0].email, 'name': res.rows[0].name, 'surname': res.rows[0].surname }, null, (err, token) => {
+            pswdHash.compare(pswd, res.rows[0].password, (err, match) => {
+              if (match) {
+                jwt.signToken({ userid: res.rows[0].userid }, null, (err, token) => {
                     if (!err) {
                       callback(null, token)
                     }
