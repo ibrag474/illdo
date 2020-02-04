@@ -1,5 +1,7 @@
 const model = require('../models/jobsModel')
 
+//GET
+
 exports.search = (req, res) => {
     if (req.body.tags != null) {
         const tags = Array.isArray(req.body.tags) ? req.body.tags : [req.body.tags]
@@ -31,4 +33,17 @@ exports.details = (req, res) => {
             } else console.log(err)
         })
     } else res.status(400).json({error: {message: "Job id is missing."}})
+}
+
+//POST
+
+exports.accept = (req, res) => {
+    if (id != 0 && id != null) {
+        const params = {
+            jobid: req.query.id,
+            userid: req.user.userid,
+            note: req.body.note
+        }
+        
+    }
 }

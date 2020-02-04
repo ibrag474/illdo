@@ -1,6 +1,12 @@
 const {db} = require('../utils/db/db')
 
-// doers details
+// job accept
+
+exports.accept = (params, callback) => {
+    
+}
+
+// job details
 
 exports.details = (id, callback) => {
     const query = {
@@ -16,7 +22,7 @@ exports.details = (id, callback) => {
     })
 }
 
-// doers search
+// jobs search
 
 exports.search = (tags, location, callback) => {
     searchTags(tags, (err, jobIds) => {

@@ -1,5 +1,7 @@
 const userModel = require('../models/userModel')
 
+//GET
+
 exports.getUser = (req, res) => {
     const id = req.query.id
     if (id != 0 && id != null) {
@@ -16,6 +18,8 @@ exports.getUser = (req, res) => {
         })
     }
 }
+
+//PUT
 
 exports.editUserPassword = (req, res) => {
     const putData = {
