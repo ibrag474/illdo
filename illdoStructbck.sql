@@ -66,6 +66,20 @@ CREATE TABLE public.doers (
 ALTER TABLE public.doers OWNER TO ibragim;
 
 --
+-- Name: job_accepts; Type: TABLE; Schema: public; Owner: ibragim
+--
+
+CREATE TABLE public.job_accepts (
+    "Acceptantid" integer NOT NULL,
+    jobid integer NOT NULL,
+    note character varying(300),
+    date timestamp without time zone
+);
+
+
+ALTER TABLE public.job_accepts OWNER TO ibragim;
+
+--
 -- Name: job_tags; Type: TABLE; Schema: public; Owner: ibragim
 --
 
@@ -89,7 +103,8 @@ CREATE TABLE public.jobs (
     wageincents integer,
     currency character varying(5),
     country character varying(50),
-    city character varying(50)
+    city character varying(50),
+    accepted boolean DEFAULT false NOT NULL
 );
 
 
@@ -187,6 +202,14 @@ ALTER TABLE ONLY public.users ALTER COLUMN userid SET DEFAULT nextval('public.us
 
 ALTER TABLE ONLY public.auth
     ADD CONSTRAINT auth_pkey PRIMARY KEY (userid);
+
+
+--
+-- Name: doers doers_pkey; Type: CONSTRAINT; Schema: public; Owner: ibragim
+--
+
+ALTER TABLE ONLY public.doers
+    ADD CONSTRAINT doers_pkey PRIMARY KEY (userid);
 
 
 --
