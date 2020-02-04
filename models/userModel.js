@@ -1,11 +1,27 @@
 const { db } = require('../utils/db/db')
 const pswdHash = require('../utils/hashPswd')
 
+// Update user profile details
+
+exports.updateProfile = (id, putData, callback) => {
+    const updatedDetails = {
+        text: "UPDATE users SET web = $2, phone = $3 WHERE userid = $1",
+        values: [id, putData.web, putData.phone]
+    }
+    db.query(updatedDetails, (err, success) => {
+        if (!err) {
+            callback(null, "Details updated succesfully.")
+        } else {
+            callback(err, null)
+        }
+    })
+}
+
 // Profile details
 
-exports.getUserProfile = (id, callback) => {
+exports.getUserProfile = (id, public, callback) => {
     const query = {
-        text: "SELECT name, surname, web FROM users WHERE userid = $1",
+        text: public ? "SELECT name, surname, web FROM users WHERE userid = $1" : "SELECT name, surname, web, phone, email FROM users WHERE userid = $1",
         values: [id]
     }
     db.query(query, (err, profile) => {

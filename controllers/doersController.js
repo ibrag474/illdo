@@ -1,11 +1,11 @@
 const model = require('../models/doersModel')
 
 exports.search = (req, res) => {
-    if (req.query.tags != null) {
-        const tags = Array.isArray(req.query.tags) ? req.query.tags : [req.query.tags]
+    if (req.body.tags != null) {
+        const tags = Array.isArray(req.body.tags) ? req.body.tags : [req.body.tags]
         let location = new Object()
-        if (req.query.country) location.country = req.query.country
-        if (req.query.city) location.city = req.query.city
+        if (req.body.country) location.country = req.body.country
+        if (req.body.city) location.city = req.body.city
         if (Object.keys(location).length > 0) {
             model.search(tags, location, (err, doers) => {
                 if (!err) {

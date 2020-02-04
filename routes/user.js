@@ -8,5 +8,6 @@ router.get('/profile?:id', userController.getUser)
 
 //PUT
 router.put('/profile/pswd', userController.editUserPassword)
+router.put('/profile', userController.editProfile)
 
 module.exports = router
