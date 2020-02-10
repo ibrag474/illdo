@@ -70,10 +70,10 @@ ALTER TABLE public.doers OWNER TO ibragim;
 --
 
 CREATE TABLE public.job_accepts (
-    "Acceptantid" integer NOT NULL,
+    acceptantid integer NOT NULL,
     jobid integer NOT NULL,
     note character varying(300),
-    date timestamp without time zone
+    date timestamp with time zone
 );
 
 
