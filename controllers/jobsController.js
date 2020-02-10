@@ -37,13 +37,18 @@ exports.details = (req, res) => {
 
 //POST
 
-exports.accept = (req, res) => {
+exports.offer = (req, res) => {
+    const id = req.query.id
     if (id != 0 && id != null) {
         const params = {
-            jobid: req.query.id,
+            jobid: id,
             userid: req.user.userid,
             note: req.body.note
         }
-        
-    }
+        model.offer(params, (err, success) => {
+            if (!err) {
+                res.json({success: {message: success}})
+            } else console.log(err)
+        })
+    } else res.status(400).json({error: {message: "Job id is missing."}})
 }

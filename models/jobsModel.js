@@ -1,9 +1,28 @@
 const {db} = require('../utils/db/db')
 
-// job accept
+// job offer
 
-exports.accept = (params, callback) => {
-    
+exports.offer = (params, callback) => {
+    const isAcceptedQuery = {
+        text: "SELECT accepted FROM jobs WHERE jobid = $1",
+        values: [params.jobid]
+    }
+    db.query(isAcceptedQuery, (err, job) => {
+        if (!err) {
+            if(job.rows[0].accepted == false) {
+                const offerQuery = {
+                    text: "INSERT INTO job_accepts (acceptantid, jobid, note, date) VALUES($2, $1, $3, NOW())",
+                    values: [params.jobid, params.userid, params.note]
+                }
+                db.query(offerQuery, (err, success) => {
+                    if (!err) {
+                        callback(null, "Offer sent.")
+                    } else callback(err, null)
+                })
+                
+            }
+        } else callback(err, null)
+    })
 }
 
 // job details
@@ -17,7 +36,7 @@ exports.details = (id, callback) => {
     }
     db.query(query, (err, details) => {
         if (!err) {
-            callback(err, details.rows)
+            callback(null, details.rows)
         } else callback(err, null)
     })
 }

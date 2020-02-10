@@ -8,6 +8,6 @@ router.get('/search', jobsController.search)
 router.get('/details?:id', jobsController.details)
 
 //POST
-router.post('accept?:id', jobsController.accept)
+router.post('/offer?:id', jobsController.offer)
 
 module.exports = router
