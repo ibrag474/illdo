@@ -133,6 +133,33 @@ ALTER SEQUENCE public.jobs_jobid_seq OWNED BY public.jobs.jobid;
 
 
 --
+-- Name: notification_type; Type: TABLE; Schema: public; Owner: ibragim
+--
+
+CREATE TABLE public.notification_type (
+    id integer NOT NULL,
+    description character varying(100) NOT NULL
+);
+
+
+ALTER TABLE public.notification_type OWNER TO ibragim;
+
+--
+-- Name: notifications; Type: TABLE; Schema: public; Owner: ibragim
+--
+
+CREATE TABLE public.notifications (
+    recipientid integer NOT NULL,
+    senderid integer NOT NULL,
+    date timestamp with time zone,
+    type integer,
+    itemid integer
+);
+
+
+ALTER TABLE public.notifications OWNER TO ibragim;
+
+--
 -- Name: review_tags; Type: TABLE; Schema: public; Owner: ibragim
 --
 
