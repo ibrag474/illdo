@@ -45,10 +45,14 @@ exports.offer = (req, res) => {
             userid: req.user.userid,
             note: req.body.note
         }
-        model.offer(params, (err, success) => {
-            if (!err) {
-                res.json({success: {message: success}})
-            } else console.log(err)
+        model.offer(params, (sysErr, success, error) => {
+            if (!sysErr) {
+                if (!error) {
+                    res.json({success: {message: success}})
+                } else {
+                    res.status(error.status).json(error.details)
+                }
+            } else console.log(sysErr)
         })
     } else res.status(400).json({error: {message: "Job id is missing."}})
 }

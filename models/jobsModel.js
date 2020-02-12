@@ -1,27 +1,48 @@
-const {db} = require('../utils/db/db')
+const { db } = require('../utils/db/db')
+const notification = require('../utils/notification/notification')
 
 // job offer
 
 exports.offer = (params, callback) => {
     const isAcceptedQuery = {
-        text: "SELECT accepted FROM jobs WHERE jobid = $1",
+        text: "SELECT submitter, accepted FROM jobs WHERE jobid = $1",
         values: [params.jobid]
     }
     db.query(isAcceptedQuery, (err, job) => {
         if (!err) {
-            if(job.rows[0].accepted == false) {
+            if (job.rows[0].accepted == false) {
                 const offerQuery = {
-                    text: "INSERT INTO job_accepts (acceptantid, jobid, note, date) VALUES($2, $1, $3, NOW())",
-                    values: [params.jobid, params.userid, params.note]
+                    text: "SELECT note FROM job_accepts WHERE jobid = $1 AND acceptantid = $2",
+                    values: [params.jobid, params.userid]
                 }
-                db.query(offerQuery, (err, success) => {
+                db.query(offerQuery, (err, offer) => {
                     if (!err) {
-                        callback(null, "Offer sent.")
-                    } else callback(err, null)
+                        if (offer.rowCount == 0) {
+                            const newOfferQuery = {
+                                text: "INSERT INTO job_accepts (acceptantid, jobid, note, date) VALUES($2, $1, $3, NOW())",
+                                values: [params.jobid, params.userid, params.note]
+                            }
+                            db.query(newOfferQuery, (err, success) => {
+                                if (!err) {
+                                    notification.create(notification.types.JOB_ACCEPT, params.userid, job.rows[0].submitter, params.jobid)
+                                    callback(null, "Offer sent.")
+                                } else {
+                                    callback(err, null) 
+                                }
+                            })
+                        } else {
+                            callback(null, null, {status: 403, details: {error: {message: "Offer is already made."}}})
+                        }
+                    } else {
+                        callback(err, null) 
+                    }
                 })
-                
+            } else {
+                callback(null, null, {status: 403, details: {error: {message: "Job is already accepted."}}})
             }
-        } else callback(err, null)
+        } else {
+            callback(err, null) 
+        }
     })
 }
 
@@ -56,13 +77,13 @@ exports.search = (tags, location, callback) => {
 }
 
 function searchTags(tags, callback) {
-    let sql ="SELECT jobid FROM job_tags WHERE"
+    let sql = "SELECT jobid FROM job_tags WHERE"
     const tagNumber = tags.length
     tags.forEach((tag, index) => {
         tags[index] = "%" + tag + "%"
         if (index == 0)
             sql = sql.concat(" tag LIKE $" + (index + 1))
-        else if (index <= tagNumber) 
+        else if (index <= tagNumber)
             sql = sql.concat(" OR tag LIKE $" + (index + 1))
     });
     sql = sql.concat("GROUP BY jobid ORDER BY count(jobid) DESC")

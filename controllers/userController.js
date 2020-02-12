@@ -19,6 +19,10 @@ exports.getUser = (req, res) => {
     }
 }
 
+exports.notifications = (req, res) => {
+    
+}
+
 //PUT
 
 exports.editUserPassword = (req, res) => {
