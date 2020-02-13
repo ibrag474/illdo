@@ -1,6 +1,6 @@
-const { Client } = require('pg')
+const { Pool } = require('pg')
 
-const client = new Client({
+const client = new Pool({
     user: 'ibragim',
     host: 'localhost',
     database: 'illdo',

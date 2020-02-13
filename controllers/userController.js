@@ -1,4 +1,5 @@
 const userModel = require('../models/userModel')
+const notification = require('../utils/notification/notification')
 
 //GET
 
@@ -20,7 +21,13 @@ exports.getUser = (req, res) => {
 }
 
 exports.notifications = (req, res) => {
-    
+    notification.load(req.user.userid, (err, notifs) => {
+        if (!err) {
+            res.status(200).json({notifications: notifs})
+        } else {
+            console.log(err)
+        }
+    })
 }
 
 //PUT

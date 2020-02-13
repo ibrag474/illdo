@@ -104,7 +104,8 @@ CREATE TABLE public.jobs (
     currency character varying(5),
     country character varying(50),
     city character varying(50),
-    accepted boolean DEFAULT false NOT NULL
+    accepted boolean DEFAULT false NOT NULL,
+    acceptedby integer
 );
 
 
