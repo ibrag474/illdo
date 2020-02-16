@@ -1,9 +1,9 @@
 const express = require('express')
 const bp = require('body-parser')
 const jwt = require('./utils/jwt/jwt')
-const port = 8080
 const app = express()
 const {db} = require('./utils/db/db')
+const {config} = require('./config')
 
 const authRouter = require('./routes/auth')
 const doersRouter = require('./routes/doers')
@@ -48,8 +48,8 @@ app.use('/doers', doersRouter)
 app.use('/user', userRouter)
 app.use('/jobs', jobsRouter)
 
-app.listen(port, /*'127.0.0.1'*/'192.168.1.235', () => {
-    console.log(`Illdo running on port ${port}`)
+app.listen(config.port, config.domain, () => {
+    console.log(`Illdo running on port ${config.port}`)
 })
 
 module.exports = app

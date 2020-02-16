@@ -1,5 +1,6 @@
 const {notificationTypes} = require('../notification/notificationTypes')
 const {db} = require('../db/db')
+const {config} = require('../../config')
 
 exports.types = notificationTypes
 
@@ -31,7 +32,10 @@ exports.load = (rid, callback) => {
                 let text = notif.description
                 switch(notif.type) {
                     case notificationTypes.JOB_ACCEPT : 
-                        notif.desription = text.replace("{doer}", notif.name + " " + notif.surname)
+                        notif.description = text.replace("{doer}", notif.name + " " + notif.surname)
+                        notif.link = config.protocol + config.domain + "/jobs/details?id=" + notif.itemid
+                        delete notif.name
+                        delete notif.surname
                     break;
                 }
                 return notif
