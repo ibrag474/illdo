@@ -152,7 +152,7 @@ ALTER TABLE public.notification_type OWNER TO ibragim;
 CREATE TABLE public.notifications (
     recipientid integer NOT NULL,
     senderid integer NOT NULL,
-    date timestamp with time zone,
+    date timestamp with time zone NOT NULL,
     type integer,
     itemid integer
 );
